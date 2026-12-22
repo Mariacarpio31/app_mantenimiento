@@ -1,0 +1,7 @@
+# Solo para `flutter run` en web. La API rechaza (403) los POST, PATCH y DELETE
+# de otro origen; con este proxy el navegador los ve como del mismo origen.
+server:
+  proxy:
+    - prefix: /api/
+      target: https://api-mantenimiento-api-1-cwfz6u.runkiri.cloud/
+      replace: /

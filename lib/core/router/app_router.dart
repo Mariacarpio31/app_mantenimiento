@@ -1,3 +1,4 @@
+import 'package:app_mantenimiento/ui/pages/categoria_form_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
@@ -57,7 +58,24 @@ GoRouter createRouter() {
             ],
           ),
           StatefulShellBranch(routes: [
-            GoRoute(path: '/categorias', builder: (_, _) => const CategoriasPage()),
+            GoRoute(
+              path: '/categorias', 
+              builder: (_, _) => const CategoriasPage(),
+              routes: [
+                GoRoute(
+                  path: 'nueva',
+                  parentNavigatorKey: rootKey,
+                  builder: (_, _) => CategoriaFormPage(),
+                ),
+                GoRoute(
+                  path: ':id/editar',
+                  parentNavigatorKey: rootKey,
+                  builder: (_, s) => CategoriaFormPage(
+                    id: int.tryParse(s.pathParameters['id']!)
+                  ),
+                )
+              ],
+            ),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(
