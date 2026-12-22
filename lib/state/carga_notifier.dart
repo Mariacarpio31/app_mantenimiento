@@ -15,12 +15,15 @@ abstract class CargaNotifier<T> extends ChangeNotifier {
 
   Future<List<T>> obtener();
 
-  Future<void> cargar() async {
-    _estadoCarga = EstadoCarga.cargando;
-    _error = null;
-    notifyListeners();
+  Future<void> cargar({bool silencioso = false}) async {
+    if (!silencioso) {
+      _estadoCarga = EstadoCarga.cargando;
+      _error = null;
+      notifyListeners();
+    }
     try {
       _items = await obtener();
+      _error = null;
       _estadoCarga = EstadoCarga.datos;
     } on AppException catch (e) {
       _error = e.message;

@@ -1,3 +1,5 @@
+import 'package:app_mantenimiento/core/network/api_client.dart';
+import 'package:app_mantenimiento/core/network/api_config.dart';
 import 'package:app_mantenimiento/data/mock/demo_settings.dart';
 import 'package:app_mantenimiento/data/repositories/categorias_repository.dart';
 import 'package:app_mantenimiento/data/repositories/equipos_repository.dart';
@@ -5,6 +7,7 @@ import 'package:app_mantenimiento/data/repositories/mantenimientos_repository.da
 import 'package:app_mantenimiento/state/categorias_provider.dart';
 import 'package:app_mantenimiento/state/equipos_provider.dart';
 import 'package:app_mantenimiento/state/mantenimientos_provider.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 
@@ -17,6 +20,7 @@ class AppProviders extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => DemoSettings()),
+        Provider<Dio>(create: (_) => crearDio(), dispose: (_, d) => d.close(),),
         Provider<EquiposRepository>(
           create: (c) => MockEquiposRepository(c.read<DemoSettings>()),
         ),
@@ -24,7 +28,9 @@ class AppProviders extends StatelessWidget {
           create: (c) => MockMantenimientosRepository(c.read<DemoSettings>()),
         ),
         Provider<CategoriasRepository>(
-          create: (c) => MockCategoriasRepository(c.read<DemoSettings>()),
+          create: (c) => ApiConfig.usarApi ?
+                         ApiCategoriasRepository(c.read<Dio>()) :
+                         MockCategoriasRepository(c.read<DemoSettings>()),
         ),
         ChangeNotifierProvider(
           create: (c) => EquiposProvider(c.read<EquiposRepository>())..cargar(),

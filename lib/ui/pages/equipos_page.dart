@@ -44,6 +44,7 @@ class EquiposPage extends StatelessWidget {
         ],
       ),
       fab: FloatingActionButton.extended(
+        heroTag: 'fab-equipos',
         onPressed: () => context.push('/equipos/nuevo'),
         icon: const Icon(Icons.add),
         label: const Text('Agregar'),
